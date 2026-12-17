@@ -357,3 +357,8 @@ span.chip { display: inline-flex; align-items: center; }
 .note-box { background: var(--card2); border-radius: 12px; padding: 12px; display: grid; gap: 6px; font-size: .9rem; }
 .note-box ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; }
 .sheet-body h3 { font-size: 1rem; margin-top: 6px; }
+
+/* ───── v11: English names ───── */
+.en-name { color: var(--muted); font-size: .9rem; text-align: right; }
+.en { color: var(--muted); }
+.en-line { text-align: right; }

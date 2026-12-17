@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXERCISES, EXERCISE_MAP } from '../data/exercises';
+import { EXERCISES, EXERCISE_MAP, matchesSearch } from '../data/exercises';
 import { EQUIPMENT } from '../data/equipment';
 import { PRESETS, TEMPLATES, advanceRotation, initialRotation, scheduleOf, weekPointer, weekStartMode } from '../data/programs';
 import { recoverActive } from '../store';
@@ -706,5 +706,40 @@ describe('workout left open', () => {
     expect(formatMinutes(45)).toBe('45 דק׳');
     expect(formatMinutes(60)).toBe('שעה');
     expect(formatMinutes(135)).toBe('2 שעות ו-15 דק׳');
+  });
+});
+
+describe('exercise search in Hebrew, English and gym slang', () => {
+  const find = (q: string) => EXERCISES.filter((e) => matchesSearch(e, q)).map((e) => e.id);
+  it('English names find the exercise', () => {
+    expect(find('leg curl')).toEqual(expect.arrayContaining(['lying_leg_curl', 'seated_leg_curl', 'standing_leg_curl']));
+    expect(find('hip thrust')).toEqual(expect.arrayContaining(['hip_thrust', 'barbell_glute_bridge', 'glute_bridge']));
+    expect(find('bench press')).toEqual(expect.arrayContaining(['bench_press', 'db_bench_press', 'close_grip_bench', 'decline_bench_press', 'incline_bench_press']));
+  });
+  it('case, word order and punctuation do not matter', () => {
+    expect(find('Leg Curl')).toContain('lying_leg_curl');
+    expect(find('curl leg')).toContain('lying_leg_curl');
+    expect(find('close-grip')).toContain('close_grip_bench');
+  });
+  it('Hebrew names and slang', () => {
+    expect(find('כפיפת ברכיים')).toEqual(expect.arrayContaining(['lying_leg_curl', 'seated_leg_curl']));
+    expect(find("בנץ'")).toContain('bench_press');
+    expect(find('לג קרל')).toContain('lying_leg_curl');
+    expect(find('היפ')).toContain('hip_thrust');
+  });
+  it('a word that matches nothing gives nothing', () => {
+    expect(find('zzz')).toEqual([]);
+  });
+  it('custom exercises without prebuilt terms are matched by name', () => {
+    expect(matchesSearch({ name: 'כפיפה בכבל גבוה' }, 'כבל')).toBe(true);
+  });
+  it('every exercise shows a short English name', () => {
+    for (const e of EXERCISES) expect(e.en_label, e.id).toMatch(/^[A-Z][A-Za-z ]+$/);
+  });
+  it('new variants are wired to the right muscles and equipment', () => {
+    expect(EXERCISE_MAP.seated_leg_curl).toMatchObject({ muscle_group: 'hamstrings', equipment_ids: ['leg_curl'] });
+    expect(EXERCISE_MAP.barbell_glute_bridge).toMatchObject({ muscle_group: 'glutes', uses_barbell: true });
+    expect(EXERCISE_MAP.glute_bridge).toMatchObject({ is_bodyweight: true, tracking: 'bodyweight_reps' });
+    expect(EXERCISE_MAP.close_grip_bench).toMatchObject({ muscle_group: 'triceps', is_compound: true });
   });
 });

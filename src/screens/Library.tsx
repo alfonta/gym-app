@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Sheet } from '../components/Sheet';
-import { MUSCLE_LABEL } from '../data/exercises';
+import { MUSCLE_LABEL, matchesSearch } from '../data/exercises';
 import { CUSTOM_TEMPLATE, PRESETS, PROGRAM_HINT, PROGRAM_LABEL, TEMPLATES, TEMPLATE_MAP, scheduleOf, weekStartMode, type WeekStartMode } from '../data/programs';
 
 const WEEK_START: { id: WeekStartMode; label: string }[] = [
@@ -32,7 +32,7 @@ export function ExercisePicker({ title, excludeIds = [], muscle, onPick, onClose
     () => cat.all
       .filter((e) => !excludeIds.includes(e.id) && isExerciseAvailable(e, equipment))
       .filter((e) => !filter || e.muscle_group === filter)
-      .filter((e) => q.trim() === '' || e.name.includes(q.trim()))
+      .filter((e) => matchesSearch(e, q))
       .sort((a, b) => Number(!!b.is_custom) - Number(!!a.is_custom)),
     [cat, equipment, excludeIds, filter, q],
   );
@@ -45,7 +45,7 @@ export function ExercisePicker({ title, excludeIds = [], muscle, onPick, onClose
   }
   return (
     <Sheet title={title} onClose={onClose}>
-      <label className="field"><input value={q} placeholder="חיפוש לפי שם" onChange={(e) => setQ(e.target.value)} aria-label="חיפוש תרגיל" /></label>
+      <label className="field"><input value={q} placeholder="חיפוש בעברית או באנגלית, למשל leg curl" onChange={(e) => setQ(e.target.value)} aria-label="חיפוש תרגיל" /></label>
       <div className="chips scroll-x">
         <button className={`chip ${filter === null ? 'on' : ''}`} onClick={() => setFilter(null)}>הכול</button>
         {MUSCLES.map((m) => <button key={m} className={`chip ${filter === m ? 'on' : ''}`} onClick={() => setFilter(m)}>{MUSCLE_LABEL[m]}</button>)}
@@ -56,6 +56,7 @@ export function ExercisePicker({ title, excludeIds = [], muscle, onPick, onClose
         <button key={e.id} className="alt compact" onClick={() => onPick(e)}>
           <span>
             <strong>{e.name}</strong>
+            {e.en_label && <small dir="ltr" className="en en-line">{e.en_label}</small>}
             <small>{MUSCLE_LABEL[e.muscle_group]}{e.is_custom ? ' · תרגיל שלי' : ''}{isBlocked(e, injuries) ? ' · ⚠️ מעמיס על אזור הפציעה' : ''}</small>
           </span>
         </button>

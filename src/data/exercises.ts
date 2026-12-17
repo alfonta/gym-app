@@ -22,6 +22,8 @@ interface Def {
   rest?: number;
 }
 
+const ALIASES: Record<string, string[]> = {'bench_press': ['bench press', 'barbell bench press', 'בנץ פרס', 'בנץ׳'], 'db_bench_press': ['dumbbell bench press', 'db bench press', 'בנץ משקולות'], 'machine_chest_press': ['chest press machine', 'machine chest press'], 'smith_bench_press': ['smith bench press'], 'close_grip_bench': ['close grip bench press', 'close grip bench', 'cgbp', 'בנץ צר'], 'decline_bench_press': ['decline bench press', 'בנץ שלילי'], 'smith_incline_press': ['smith incline bench press', 'smith incline press'], 'incline_db_press': ['incline dumbbell press', 'incline db press', 'incline bench press'], 'incline_bench_press': ['incline bench press', 'incline barbell press', 'בנץ עליון'], 'cable_fly': ['cable fly', 'cable crossover', 'קרוס אובר'], 'pec_deck': ['pec deck', 'butterfly machine', 'פק דק'], 'db_fly': ['dumbbell fly', 'db fly'], 'pushups': ['push up', 'pushup'], 'dips': ['chest dips', 'dips'], 'ohp': ['overhead press', 'military press', 'ohp', 'shoulder press'], 'db_shoulder_press': ['dumbbell shoulder press', 'db shoulder press'], 'machine_shoulder_press': ['machine shoulder press', 'shoulder press machine'], 'lateral_raise': ['lateral raise', 'side raise', 'dumbbell lateral raise'], 'cable_lateral_raise': ['cable lateral raise'], 'triceps_pushdown': ['triceps pushdown', 'tricep pushdown', 'pushdown', 'פושדאון'], 'overhead_triceps_ext': ['overhead triceps extension', 'overhead cable extension'], 'skullcrusher': ['skull crusher', 'skullcrusher', 'lying triceps extension'], 'db_overhead_ext': ['dumbbell overhead triceps extension'], 'barbell_row': ['barbell row', 'bent over row'], 'lat_pulldown': ['lat pulldown', 'pulldown', 'פולי עליון'], 'pullups': ['pull up', 'pullup', 'chin up'], 'seated_cable_row': ['seated cable row', 'cable row', 'low row'], 'one_arm_db_row': ['one arm dumbbell row', 'dumbbell row', 'db row'], 'straight_arm_pulldown': ['straight arm pulldown'], 'face_pull': ['face pull', 'פייס פול'], 'reverse_pec_deck': ['reverse pec deck', 'reverse machine fly'], 'reverse_db_fly': ['reverse dumbbell fly', 'rear delt fly'], 'barbell_curl': ['barbell curl', 'biceps curl', 'bicep curl'], 'ez_curl': ['ez bar curl', 'ez curl'], 'db_curl': ['dumbbell curl', 'biceps curl', 'bicep curl'], 'hammer_curl': ['hammer curl'], 'cable_curl': ['cable curl'], 'squat': ['barbell squat', 'back squat', 'squat', 'סקוואט'], 'smith_squat': ['smith squat'], 'goblet_squat': ['goblet squat'], 'leg_press': ['leg press', 'לג פרס'], 'leg_extension': ['leg extension', 'לג אקסטנשן'], 'db_lunges': ['dumbbell lunges', 'lunges', 'lunge', 'לאנג׳'], 'split_squat': ['split squat', 'bulgarian split squat'], 'rdl': ['romanian deadlift', 'rdl'], 'db_rdl': ['dumbbell romanian deadlift', 'db rdl'], 'deadlift': ['deadlift', 'דדליפט'], 'lying_leg_curl': ['lying leg curl', 'leg curl', 'hamstring curl', 'לג קרל'], 'seated_leg_curl': ['seated leg curl', 'leg curl', 'hamstring curl', 'לג קרל'], 'standing_leg_curl': ['standing leg curl', 'single leg curl', 'leg curl', 'לג קרל'], 'hip_thrust': ['barbell hip thrust', 'hip thrust', 'היפ טראסט', 'היפ תרסט'], 'barbell_glute_bridge': ['barbell glute bridge', 'glute bridge', 'hip thrust'], 'glute_bridge': ['glute bridge', 'bridge', 'hip thrust'], 'single_leg_glute_bridge': ['single leg glute bridge', 'single leg hip thrust', 'glute bridge'], 'standing_calf_raise': ['standing calf raise', 'calf raise'], 'leg_press_calf': ['leg press calf raise', 'calf press'], 'db_calf_raise': ['dumbbell calf raise', 'calf raise'], 'plank': ['plank', 'פלאנק'], 'crunches': ['crunch', 'crunches'], 'lying_leg_raise': ['lying leg raise', 'leg raise'], 'hanging_leg_raise': ['hanging leg raise'], 'cable_crunch': ['cable crunch'], 'russian_twist': ['russian twist'], 'air_bike': ['bicycle crunch', 'air bike'], 'dead_bug': ['dead bug'], 'mountain_climbers': ['mountain climbers', 'mountain climber']};
+
 const defs: Def[] = [
   // ───────────── Chest ─────────────
   {
@@ -51,6 +53,27 @@ const defs: Def[] = [
     media: 'Smith_Machine_Bench_Press',
     how: ['מקם את הספסל כך שהמוט יורד לאמצע החזה.', 'שחרר את הנעילה, הורד בשליטה ודחוף חזרה למעלה.'],
     safe: 'כוון את מעצורי הביטחון מעט מתחת לגובה החזה לפני שמתחילים.',
+  },
+  {
+    id: 'close_grip_bench', name: 'לחיצת חזה צרה עם מוט', mg: 'triceps', pat: 'h_push',
+    eq: ['barbell', 'bench', 'rack'], compound: true, bar: true, inc: 2.5, rest: 120,
+    media: 'Close-Grip_Barbell_Bench_Press',
+    how: ['אחוז במוט ברוחב הכתפיים או מעט צר יותר.', 'הורד את המוט לחזה התחתון כשהמרפקים צמודים יחסית לגוף.', 'דחוף חזרה למעלה בעיקר בכוח היד האחורית.'],
+    safe: 'אחיזה צרה מדי מעמיסה על שורש כף היד. רוחב כתפיים מספיק.',
+  },
+  {
+    id: 'decline_bench_press', name: 'לחיצת חזה בשיפוע שלילי עם מוט', mg: 'chest', pat: 'h_push',
+    eq: ['barbell', 'adj_bench', 'rack'], compound: true, bar: true, inc: 2.5, rest: 150,
+    media: 'Decline_Barbell_Bench_Press',
+    how: ['שכב על ספסל בשיפוע שלילי עם הרגליים נעולות.', 'הורד את המוט לחזה התחתון ודחוף חזרה למעלה.'],
+    safe: 'עבוד עם בן זוג: קשה להחזיר את המוט למתקן מהזווית הזו.',
+  },
+  {
+    id: 'smith_incline_press', name: 'לחיצת חזה בשיפוע בסמית׳', mg: 'chest', pat: 'incline_push',
+    eq: ['smith', 'adj_bench'], compound: true, inc: 2.5, rest: 120,
+    media: 'Smith_Machine_Incline_Bench_Press',
+    how: ['מקם ספסל בשיפוע של כ-30 מעלות כך שהמוט יורד לחזה העליון.', 'שחרר את הנעילה, הורד בשליטה ודחוף חזרה.'],
+    safe: 'כוון את מעצורי הביטחון לפני שמתחילים.',
   },
   {
     id: 'incline_db_press', name: 'לחיצת חזה בשיפוע עם משקולות', mg: 'chest', pat: 'incline_push',
@@ -354,11 +377,46 @@ const defs: Def[] = [
     safe: 'אל תרים את האגן מהמשטח כדי לעזור לתנועה.',
   },
   {
+    id: 'seated_leg_curl', name: 'כפיפת ברכיים בישיבה', mg: 'hamstrings', pat: 'knee_flex',
+    eq: ['leg_curl'], inc: 5, rest: 75,
+    media: 'Seated_Leg_Curl',
+    how: ['שב כשהברכיים מול ציר המכונה והכרית מעל הקרסוליים.', 'נעל את כרית הירכיים, כופף ברכיים עד הסוף וחזור לאט.'],
+    safe: 'אל תרים את הירכיים מהמושב, תנועה איטית בלי תנופה.',
+  },
+  {
+    id: 'standing_leg_curl', name: 'כפיפת ברכיים בעמידה ברגל אחת', mg: 'hamstrings', pat: 'knee_flex',
+    eq: ['leg_curl'], inc: 2.5, rest: 60,
+    media: 'Standing_Leg_Curl',
+    how: ['עמוד מול המכונה כשהכרית מאחורי הקרסול של רגל אחת.', 'כופף את הברך כמה שאפשר והורד לאט. סיים את הסטים ועבור לרגל השנייה.'],
+    safe: 'שמור על האגן קבוע, בלי להקשית את הגב.',
+  },
+  {
     id: 'hip_thrust', name: 'היפ תראסט עם מוט', mg: 'glutes', pat: 'hinge',
     eq: ['barbell', 'bench'], compound: true, bar: true, inc: 5, rest: 120,
     media: 'Barbell_Hip_Thrust',
     how: ['השען שכמות על ספסל כשהמוט מונח על קפל הירך.', 'דחוף את האגן למעלה עד קו ישר מהכתפיים לברכיים וכווץ ישבן.', 'הורד לאט.'],
     safe: 'סנטר לחזה ובלי להקשית את הגב התחתון בחלק העליון.',
+  },
+  {
+    id: 'barbell_glute_bridge', name: 'גשר ישבן עם מוט', mg: 'glutes', pat: 'hinge',
+    eq: ['barbell'], compound: true, bar: true, inc: 5, rest: 120,
+    media: 'Barbell_Glute_Bridge',
+    how: ['שכב על הרצפה כשהמוט מונח על קפל הירך וכפות הרגליים קרובות לישבן.', 'דחוף את האגן למעלה וכווץ ישבן, והורד לאט.'],
+    safe: 'שים ריפוד על המוט, ובלי להקשית את הגב התחתון בחלק העליון.',
+  },
+  {
+    id: 'glute_bridge', name: 'גשר ישבן', mg: 'glutes', pat: 'hinge',
+    eq: [], bw: true, track: 'bodyweight_reps', rest: 60,
+    media: 'Butt_Lift_Bridge',
+    how: ['שכב על הגב עם ברכיים כפופות וכפות רגליים על הרצפה.', 'הרם את האגן עד קו ישר מהכתפיים לברכיים, עצור שנייה והורד.'],
+    safe: 'הכוח מגיע מהעקבים ומהישבן, לא מהגב.',
+  },
+  {
+    id: 'single_leg_glute_bridge', name: 'גשר ישבן ברגל אחת', mg: 'glutes', pat: 'hinge',
+    eq: [], bw: true, track: 'bodyweight_reps', rest: 60,
+    media: 'Single_Leg_Glute_Bridge',
+    how: ['שכב על הגב, רגל אחת על הרצפה והשנייה ישרה באוויר.', 'הרם את האגן בדחיפה דרך העקב, והורד לאט. החלף רגל.'],
+    safe: 'האגן נשאר ישר ולא נוטה לצד.',
   },
 
   // ───────────── Calves ─────────────
@@ -472,7 +530,27 @@ export const EXERCISES: Exercise[] = defs.map((d) => ({
   increment_kg: d.inc ?? 2.5,
   uses_barbell: !!d.bar,
   name_en: d.media.replace(/_-_/g, ' ').replace(/[_-]/g, ' '),
+  // Short English name shown under the Hebrew one, e.g. "Leg Curl".
+  en_label: titleCase(ALIASES[d.id]?.find((a) => /^[a-z ]+$/.test(a)) ?? ''),
+  search: searchKey([d.name, d.media.replace(/[_-]+/g, ' '), ...(ALIASES[d.id] ?? [])].join(' ')),
 }));
+
+function titleCase(s: string): string {
+  return s.replace(/\b(ohp|rdl|db|ez|cgbp)\b/g, (m) => m.toUpperCase()).replace(/\b[a-z]/g, (c) => c.toUpperCase());
+}
+
+/** Lower-case, punctuation-free text for matching (Hebrew geresh and hyphens ignored). */
+export function searchKey(text: string): string {
+  return text.toLowerCase().replace(/['"׳״`’\-_.,()]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Every word of the query must appear somewhere in the exercise's names or aliases. */
+export function matchesSearch(ex: Pick<Exercise, 'name' | 'search'>, query: string): boolean {
+  const q = searchKey(query);
+  if (!q) return true;
+  const hay = ex.search ?? searchKey(ex.name);
+  return q.split(' ').every((w) => hay.includes(w));
+}
 
 export const EXERCISE_MAP: Record<string, Exercise> = Object.fromEntries(
   EXERCISES.map((e) => [e.id, e]),

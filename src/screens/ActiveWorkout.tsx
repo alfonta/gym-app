@@ -368,6 +368,7 @@ export function ActiveWorkoutScreen({ onFinished, onMinimize }: { onFinished: (s
                 {' · '}{item.sets.length} סטים × <span dir="ltr">{item.rep_min}–{item.rep_max}</span> {timed ? 'שניות' : 'חזרות'}
               </div>
               <h1>{ex.name}</h1>
+              {ex.en_label && <div className="en-name" dir="ltr">{ex.en_label}</div>}
             </div>
             <button className="btn swap" onClick={() => setSwapOpen(true)}>⇄ החלף תרגיל</button>
           </div>
@@ -502,7 +503,7 @@ export function ActiveWorkoutScreen({ onFinished, onMinimize }: { onFinished: (s
             <button key={a.id} className="alt" onClick={() => { st().swapExercise(idx, a.id, remember); setSwapOpen(false); }}>
               <img src={`${import.meta.env.BASE_URL}${a.media_urls[0]}`} alt="" />
               <span>
-                <strong>{a.name}</strong>
+                <strong>{a.name}</strong>{a.en_label && <small dir="ltr" className="en">{a.en_label}</small>}
                 <small>{a.id === planned.id ? 'התרגיל המקורי בתוכנית' : `${MUSCLE_LABEL[a.muscle_group]} · ${a.is_compound ? 'מורכב' : 'בידוד'}`}</small>
               </span>
             </button>

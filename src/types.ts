@@ -38,6 +38,10 @@ export interface Exercise {
   uses_barbell: boolean;
   /** English name, used only to build a technique-video search link. */
   name_en?: string;
+  /** Short English name for display ("Leg Curl"). */
+  en_label?: string;
+  /** Pre-built lower-case text that search matches against (Hebrew, English, slang). */
+  search?: string;
   /** Explicit technique video supplied by the user (custom exercises). */
   video_url?: string | null;
   is_custom?: boolean;
